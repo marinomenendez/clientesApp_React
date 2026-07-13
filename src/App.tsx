@@ -33,6 +33,10 @@ import '@ionic/react/css/palettes/dark.system.css';
 /* Theme variables */
 import './theme/variables.css';
 
+import 'bootstrap/dist/css/bootstrap.min.css';
+import ClientsPage from './pages/ClientsPage';
+import NewClientPage from './pages/NewClientPage';
+
 setupIonicReact();
 
 const App: React.FC = () => (
@@ -45,6 +49,15 @@ const App: React.FC = () => (
         <Route exact path="/">
           <Redirect to="/home" />
         </Route>
+
+        <Route exact path="/clients">
+          <ClientsPage/>
+        </Route>
+
+        <Route exact path="/new-client">
+          <NewClientPage/>
+        </Route>
+
       </IonRouterOutlet>
     </IonReactRouter>
   </IonApp>
