@@ -1,10 +1,13 @@
 import { useEffect, useState } from "react";
 import { ClientsService } from "../services/ClientsService";
 import { Client } from "../interfaces/Clients";
-import { Link } from "react-router-dom";
+import { Link, useHistory } from "react-router-dom";
+import { IonButton } from "@ionic/react";
 
 
 export default function ClientsPage() {
+
+    const history = useHistory(); //React Router v5 hook for navigation
 
     const [clients, setClients] = useState<Client[]>([]);
 
@@ -40,7 +43,10 @@ export default function ClientsPage() {
                 <td>{client.name}</td>
                 <td>{client.email}</td>
                 <td>{client.phone}</td>
-                <td>...</td>
+                <td> 
+                  <IonButton routerLink={`/edit-client/${client.id}`}>Editar</IonButton>
+                  <IonButton>Eliminar</IonButton>
+                </td>
               </tr>
             ))}
           </tbody>

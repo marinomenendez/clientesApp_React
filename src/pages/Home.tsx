@@ -1,4 +1,4 @@
-import { IonContent, IonHeader, IonPage, IonTitle, IonToolbar } from '@ionic/react';
+import { IonContent, IonHeader, IonPage, IonTitle, IonToolbar, IonButtons, IonButton } from '@ionic/react';
 import ExploreContainer from '../components/ExploreContainer';
 import './Home.css';
 
@@ -7,13 +7,21 @@ const Home: React.FC = () => {
     <IonPage>
       <IonHeader>
         <IonToolbar>
-          <IonTitle>Blank</IonTitle>
+
+          <IonTitle size="large">Aplicación de clientes con React</IonTitle>
+
+          <IonButtons slot="end">
+            <IonButton routerLink='/'>Inicio</IonButton>
+            <IonButton routerLink={`/clients`}>Clientes</IonButton>
+            <IonButton routerLink='/new-client'>Nuevo cliente</IonButton>
+          </IonButtons>
+
         </IonToolbar>
       </IonHeader>
       <IonContent fullscreen>
         <IonHeader collapse="condense">
           <IonToolbar>
-            <IonTitle size="large">Blank</IonTitle>
+            <IonTitle>Blank</IonTitle>
           </IonToolbar>
         </IonHeader>
         <ExploreContainer />
