@@ -75,6 +75,7 @@ export default function ClientsPage() {
                   <th>Nombre</th>
                   <th>Email</th>
                   <th>Teléfono</th>
+                  <th>Facturación</th>
                   <th>Acciones</th>
                 </tr>
               </thead>
@@ -85,6 +86,7 @@ export default function ClientsPage() {
                     <td>{client.name}</td>
                     <td>{client.email}</td>
                     <td>{client.phone}</td>
+                    <td>{client.facturacion}</td>
                     <td> 
                       <IonButton routerLink={`/edit-client/${client.id}`}>Editar</IonButton>
                       <IonButton onClick={() => borrarCliente(Number(client.id))}>Eliminar</IonButton>

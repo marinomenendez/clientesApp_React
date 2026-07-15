@@ -15,7 +15,8 @@ export default function EditClientPage() {
     const [client, setClient] = useState({
         name: "",
         email: "",
-        phone: ""
+        phone: "",
+        facturacion: 0.0
     });
 
     const {id}= useParams<{id: string}>();
@@ -65,9 +66,10 @@ export default function EditClientPage() {
                 <h2>Actualizar cliente</h2>
                 <h3>Formulario diseñado con componenentes de Ionic React</h3>
                 <IonInput value={id}></IonInput>
-                <IonInput value={client.name} onIonChange={(e) => setClient({...client, name: e.detail.value??""})}></IonInput>
-                <IonInput value={client.email} onIonChange={(e) => setClient({...client, email: e.detail.value??""})}></IonInput>
-                <IonInput value={client.phone} onIonChange={(e) => setClient({...client, phone: e.detail.value??""})}></IonInput>
+                <IonInput value={client.name} onIonInput={(e) => setClient({...client, name: e.detail.value??""})}></IonInput>
+                <IonInput value={client.email} onIonInput={(e) => setClient({...client, email: e.detail.value??""})}></IonInput>
+                <IonInput value={client.phone} onIonInput={(e) => setClient({...client, phone: e.detail.value??""})}></IonInput>
+                <IonInput value={client.facturacion} onIonInput={(e) => setClient({...client, facturacion: Number(e.detail.value??0)})}></IonInput>
 
                 <IonButton onClick={update}>Actualizar</IonButton>
             </div>

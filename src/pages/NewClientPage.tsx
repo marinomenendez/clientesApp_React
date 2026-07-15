@@ -2,7 +2,7 @@ import { useState } from "react";
 //import { useNavigate } from "react-router-dom"; //react-router-dom 5
 import { ClientsService } from "../services/ClientsService";
 import { useHistory } from "react-router";
-import { IonButton, IonButtons, IonContent, IonHeader, IonPage, IonTitle, IonToolbar } from "@ionic/react";
+import { IonButton, IonButtons, IonContent, IonHeader, IonInput, IonPage, IonTitle, IonToolbar } from "@ionic/react";
 
 export default function NewClientPage() {
 
@@ -13,12 +13,16 @@ export default function NewClientPage() {
     name: "",
     email: "",
     phone: "",
+    facturacion: 0.0
   });
 
-  const save = async () => {
-    await ClientsService.addClient(client);
-    //navigate("/clients");
-    history.push('/clients');
+
+  const guardar=async() => { 
+      //llamada al servicio para actualizar el cliente
+      await ClientsService.addClient(client);
+      
+      //redireccionar a la página de clientes
+      history.push('/clients');
   }
 
   return (
@@ -40,23 +44,15 @@ export default function NewClientPage() {
 
         <IonContent>
           <div className="container mt-4">
-            <h2>Nuevo Cliente</h2>
-            <input
-              placeholder="Nombre" onChange={(e) =>
-                setClient({ ...client, name: e.target.value })
-              }
-            />
-            <input
-              placeholder="Email" onChange={(e) =>
-                setClient({ ...client, email: e.target.value })
-              }
-            />
-            <input
-              placeholder="Teléfono" onChange={(e) =>
-                setClient({ ...client, phone: e.target.value })
-              }
-            />
-            <button onClick={save}>Guardar</button>
+                <h2>Nuevo cliente</h2>
+                <h3>Formulario diseñado con componenentes de Ionic React</h3>
+                <IonInput  placeholder="Nombre" onIonChange={(e) => setClient({ ...client, name: e.detail.value??"" }) }/>
+                <IonInput  placeholder="Email" onIonChange={(e) => setClient({ ...client, email: e.detail.value??"" }) }/>
+                <IonInput  placeholder="Teléfono" onIonChange={(e) => setClient({ ...client, phone: e.detail.value??"" }) }/>
+                <IonInput  placeholder="Facturación" onIonChange={(e) => setClient({ ...client, facturacion: Number(e.detail.value??0) }) }/>
+
+                <IonButton onClick={guardar}>Guardar</IonButton>
+
           </div>
         </IonContent>
       </IonPage>
