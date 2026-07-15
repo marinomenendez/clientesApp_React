@@ -6,7 +6,7 @@ import { useState } from "react";
 //import { useNavigate } from "react-router-dom"; //react-router-dom 5
 
 import { useHistory } from "react-router";
-import { IonButton, IonInput } from "@ionic/react";
+import { IonButton, IonButtons, IonContent, IonHeader, IonInput, IonPage, IonTitle, IonToolbar, useIonViewWillEnter } from "@ionic/react";
 import { cleanup } from "@testing-library/react";
 
 
@@ -22,10 +22,14 @@ export default function EditClientPage() {
 
     const history = useHistory(); //React Router v5 hook for navigation
 
-    useEffect(() => {
+    /*useEffect(() => {
         loadClient();
-    }, [])
+    }, [])*/
 
+    useIonViewWillEnter(() => {
+      loadClient();
+    });
+    
     const loadClient = async() => {
         const dato = await ClientsService.getClient(Number(id));
         setClient(dato);
@@ -40,7 +44,24 @@ export default function EditClientPage() {
     }
 
 
-    return(<div>
+    return(
+      <IonPage>
+        <IonHeader>
+          <IonToolbar>
+
+            <IonTitle size="large">Aplicación de clientes con React</IonTitle>
+
+            <IonButtons slot="end">
+              <IonButton routerLink='/'>Inicio</IonButton>
+              <IonButton routerLink={`/clients`}>Clientes</IonButton>
+              <IonButton routerLink='/new-client'>Nuevo cliente</IonButton>
+            </IonButtons>
+
+          </IonToolbar>
+        </IonHeader>
+
+        <IonContent>
+            <div>
                 <h2>Actualizar cliente</h2>
                 <h3>Formulario diseñado con componenentes de Ionic React</h3>
                 <IonInput value={id}></IonInput>
@@ -50,6 +71,10 @@ export default function EditClientPage() {
 
                 <IonButton onClick={update}>Actualizar</IonButton>
             </div>
+        </IonContent>
+      </IonPage>    
+    
+    
     );
 
 
