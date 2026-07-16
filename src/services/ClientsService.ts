@@ -11,6 +11,7 @@ export class ClientsService {
     }
 
     static async addClient(client: Client) {
+        console.log("ClientsService.addClient : ", client);
         const error = await supabase.from('clients').insert([client]);
         if (error) {
             throw error;

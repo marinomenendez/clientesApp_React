@@ -1,0 +1,28 @@
+.formulario-centrado {
+    background-color: #b27575;
+    padding: 20px;
+    border: 2px solid #ccc;
+    font-weight: bold;
+    text-align: center;
+}
+
+@media (max-width: 768px) {
+    .formulario-centrado {
+        background-color: #4b2626;
+        padding: 20px;
+        text-align: center;
+    }
+}
+
+.edit-client-boton {
+    --background: #0ca946;
+    color: #a5aea2;
+}
+
+@media (max-width: 768px) {
+    .edit-client-boton  {
+    --background: #8e1010;
+    color: #45c113;
+    }
+}
+

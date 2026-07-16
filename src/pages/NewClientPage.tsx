@@ -1,62 +1,63 @@
 import { useState } from "react";
-//import { useNavigate } from "react-router-dom"; //react-router-dom 5
 import { ClientsService } from "../services/ClientsService";
-import { useHistory } from "react-router";
-import { IonButton, IonButtons, IonContent, IonHeader, IonInput, IonPage, IonTitle, IonToolbar } from "@ionic/react";
+import { useHistory } from "react-router"; //react-router-dom 5
+import {
+  IonPage,
+  IonHeader,
+  IonToolbar,
+  IonTitle,
+  IonButtons,
+  IonButton,
+  IonContent,
+} from "@ionic/react";
+//import {useNavigate} from "react-router-dom";
 
 export default function NewClientPage() {
 
-  //const navigate = useNavigate(); //React Router v6 hook for navigation
-  const history = useHistory(); //React Router v5 hook for navigation
+  //console.log("nuevo cliente");
+  //const navigate =useNavigate();//React Router 6
+  const history = useHistory();
+  const [client, setClient] = useState({ name: "", email: "", phone: "", facturacion: 0.0 });
 
-  const [client, setClient] = useState({
-    name: "",
-    email: "",
-    phone: "",
-    facturacion: 0.0
-  });
-
-
-  const guardar=async() => { 
-      //llamada al servicio para actualizar el cliente
-      await ClientsService.addClient(client);
-      
-      //redireccionar a la página de clientes
-      history.push('/clients');
-  }
+  const save = async () => {
+    await ClientsService.addClient(client);
+    //navigate('/clients');
+    history.push("/clients");
+  };
 
   return (
-
-      <IonPage>
-        <IonHeader>
+    <IonPage>
+      <IonHeader>
+        <IonToolbar>
+          <IonTitle>Novedades</IonTitle>
+          <IonButtons>
+            <IonButton routerLink="/">Inicio</IonButton>
+            <IonButton routerLink="/home">HOme</IonButton>
+            <IonButton routerLink="/clients">Ver clientes</IonButton>
+            <IonButton routerLink="/nuevo">Añadir cliente</IonButton>
+          </IonButtons>
+        </IonToolbar>
+      </IonHeader>
+      <IonContent fullscreen>
+        <IonHeader collapse="condense">
           <IonToolbar>
-
-            <IonTitle size="large">Aplicación de clientes con React</IonTitle>
-
-            <IonButtons slot="end">
-              <IonButton routerLink='/'>Inicio</IonButton>
-              <IonButton routerLink={`/clients`}>Clientes</IonButton>
-              <IonButton routerLink='/new-client'>Nuevo cliente</IonButton>
-            </IonButtons>
-
+            <IonTitle size="large">Mi empresa</IonTitle>
           </IonToolbar>
         </IonHeader>
-
-        <IonContent>
-          <div className="container mt-4">
-                <h2>Nuevo cliente</h2>
-                <h3>Formulario diseñado con componenentes de Ionic React</h3>
-                <IonInput  placeholder="Nombre" onIonChange={(e) => setClient({ ...client, name: e.detail.value??"" }) }/>
-                <IonInput  placeholder="Email" onIonChange={(e) => setClient({ ...client, email: e.detail.value??"" }) }/>
-                <IonInput  placeholder="Teléfono" onIonChange={(e) => setClient({ ...client, phone: e.detail.value??"" }) }/>
-                <IonInput  placeholder="Facturación" onIonChange={(e) => setClient({ ...client, facturacion: Number(e.detail.value??0) }) }/>
-
-                <IonButton onClick={guardar}>Guardar</IonButton>
-
-          </div>
-        </IonContent>
-      </IonPage>
-
-
-  );
+        <div>
+          <h2>Nuevo Cliente</h2>
+          <input placeholder="nombre"
+            onChange={(e) => setClient({ ...client, name: e.target.value })}
+          />
+          <input placeholder="email"
+            onChange={(e) => setClient({ ...client, email: e.target.value })}
+          />
+          <input placeholder="phone"
+            onChange={(e) => setClient({ ...client, phone: e.target.value })}
+          />
+          <button onClick={save}>Guardar</button>
+        </div>
+      </IonContent>
+    </IonPage>
+  ); //cierra return
 }

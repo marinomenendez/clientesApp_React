@@ -2,7 +2,10 @@ import { Redirect, Route } from 'react-router-dom';
 import { IonApp, IonRouterOutlet, setupIonicReact } from '@ionic/react';
 import { IonReactRouter } from '@ionic/react-router';
 import Home from './pages/Home';
-import ProtectedRoute from './ProtectedRoute';
+
+import ProtectedRoute2 from './ProtectedRoute2';
+
+
 
 /* Core CSS required for Ionic components to work properly */
 import '@ionic/react/css/core.css';
@@ -64,9 +67,8 @@ const App: React.FC = () => (
 {/*         <Route exact path="/edit-client/:id">
           <EditClientPage/>
         </Route> */}
-        <ProtectedRoute exact path="/edit-client/:id">
-          <EditClientPage/>
-        </ProtectedRoute>
+        
+        <ProtectedRoute2 path="/edit-client/:id" component={EditClientPage} exact />
 
         <Route exact path="/login">
           <LoginPage/>

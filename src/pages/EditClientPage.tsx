@@ -8,6 +8,7 @@ import { useState } from "react";
 import { useHistory } from "react-router";
 import { IonButton, IonButtons, IonContent, IonHeader, IonInput, IonPage, IonTitle, IonToolbar, useIonViewWillEnter } from "@ionic/react";
 import { cleanup } from "@testing-library/react";
+import './EditClientes.css';
 
 
 export default function EditClientPage() {
@@ -62,16 +63,15 @@ export default function EditClientPage() {
         </IonHeader>
 
         <IonContent>
-            <div>
+            <div className="container mt-4 formulario-centrado">
                 <h2>Actualizar cliente</h2>
-                <h3>Formulario diseñado con componenentes de Ionic React</h3>
                 <IonInput value={id}></IonInput>
                 <IonInput value={client.name} onIonInput={(e) => setClient({...client, name: e.detail.value??""})}></IonInput>
                 <IonInput value={client.email} onIonInput={(e) => setClient({...client, email: e.detail.value??""})}></IonInput>
                 <IonInput value={client.phone} onIonInput={(e) => setClient({...client, phone: e.detail.value??""})}></IonInput>
                 <IonInput value={client.facturacion} onIonInput={(e) => setClient({...client, facturacion: Number(e.detail.value??0)})}></IonInput>
 
-                <IonButton onClick={update}>Actualizar</IonButton>
+                <IonButton className="edit-client-boton" onClick={update}>Actualizar</IonButton>
             </div>
         </IonContent>
       </IonPage>    
