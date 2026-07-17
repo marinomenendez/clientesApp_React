@@ -20,6 +20,10 @@ export default function NewClientPage() {
   const [client, setClient] = useState({ name: "", email: "", phone: "", facturacion: 0.0 });
 
   const save = async () => {
+    if (!client.name || !client.email || !client.phone) {
+      alert("Por favor, complete todos los campos.");
+      return;
+    }
     await ClientsService.addClient(client);
     //navigate('/clients');
     history.push("/clients");

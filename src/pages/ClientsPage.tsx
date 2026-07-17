@@ -11,11 +11,21 @@ export default function ClientsPage() {
     
     const [showToast, setShowToast] = useState(false);
 
+    const [mensajeToast, setMensajeToast] = useState("");
+
+    const [search, setSearch] = useState("");
+
     const [isLogged, setIsLogged] = useState(false);
 
     const history = useHistory(); //React Router v5 hook for navigation
 
     const [clients, setClients] = useState<Client[]>([]);
+
+    /* filtrado de clientes por nombre, ignorando mayúsculas y minúsculas */
+    const filteredClients = clients.filter((c) =>
+      c.name.toLowerCase().includes(search.toLowerCase()),
+    );
+
     
     //Elementos de estado para la paginación
     const [currentPage, setCurrentPage] = useState(1);
@@ -24,8 +34,12 @@ export default function ClientsPage() {
     const lastIndex = currentPage * recordsPerPage;
     const firstIndex = lastIndex - recordsPerPage;
     
-    const currentClients = clients.slice(firstIndex, lastIndex);
-    const totalPages = Math.ceil(clients.length / recordsPerPage);
+    if (filteredClients.length > 0) 
+    {
+      filteredClients.slice(firstIndex, lastIndex);
+    }
+    const currentClients = filteredClients.slice(firstIndex, lastIndex);
+    const totalPages = Math.ceil(filteredClients.length / recordsPerPage);
 
     const pageNumbers = [];
     for (let i = 1; i <= totalPages; i++) {
@@ -62,6 +76,10 @@ export default function ClientsPage() {
     const borrarCliente = async (id: number) => {
         confirm("¿Estás seguro de que deseas eliminar el cliente con ID " + id + "?") &&
           await ClientsService.deleteClient(id);
+          
+          setShowToast(true);
+          setMensajeToast("Cliente eliminado correctamente");
+
           loadClients(); // Recargar la lista de clientes después de eliminar
     }
     
@@ -100,22 +118,33 @@ export default function ClientsPage() {
         <IonToast
           isOpen={showToast}
           onDidDismiss={() => setShowToast(false)}
-          message="Lista de clientes con ubicación GPS obtenida"
+          message={mensajeToast}
           position="top"
           duration={2000}
         />
 
         <IonContent>
           <div className="container mt-4">
+            {/*             <IonButton onClick={() => setShowToast(true)}>
+              Mostrar Toast
+            </IonButton> */}
 
-            <IonButton onClick={() => setShowToast(true)}>Mostrar Toast</IonButton>
+            <input
+              className="form-control"
+              placeholder="Buscar"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+            />
 
-            <h2>Clientes</h2>
             <Link to="/new-client" className="btn btn-primary mb-3">
-              Nuevo Cliente
+              <i className="bi bi-plus-circle"></i>Nuevo Cliente
             </Link>
             <div className="container-fluid">
-              <h2>Tabla de Clientes</h2>
+              {/* hero para la mejora visualización de la tabla de clientes */}
+              <div className="bg-primary text-white p-4 rounded">
+                <h2>Gestión de Clientes</h2>
+              </div>
+
               <table className="table table-bordered share-tech-regular">
                 <thead>
                   <tr>
@@ -128,7 +157,7 @@ export default function ClientsPage() {
                   </tr>
                 </thead>
                 <tbody>
-                  {currentClients.map((client) => (
+                  {filteredClients.map((client) => (
                     <tr key={client.id}>
                       {/* <td>{client.id}</td> */}
                       <td>{client.name}</td>
@@ -143,7 +172,9 @@ export default function ClientsPage() {
                           Editar
                         </IonButton>
                         <IonButton
-                          onClick={() => borrarCliente(Number(client.id))}
+                          onClick={() => {
+                            borrarCliente(Number(client.id));
+                          }}
                           className="action-column"
                         >
                           Eliminar
