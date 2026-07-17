@@ -44,7 +44,7 @@ export default function NewClientPage() {
             <IonTitle size="large">Mi empresa</IonTitle>
           </IonToolbar>
         </IonHeader>
-        <div>
+        <div className="card" style={{ padding: "20px", margin: "20px" }}>
           <h2>Nuevo Cliente</h2>
           <input placeholder="nombre"
             onChange={(e) => setClient({ ...client, name: e.target.value })}

@@ -3,3 +3,9 @@
     flex-direction: column;
     gap: 5px;
 }
+
+.share-tech-regular {
+  font-family: "Share Tech", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}

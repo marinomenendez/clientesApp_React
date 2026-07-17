@@ -7,7 +7,7 @@ import { AuthService } from "../services/AuthService";
 import './Clientes.css';
 import { Geolocation } from '@capacitor/geolocation';
 
-export default async function ClientsPage() {
+export default function ClientsPage() {
     
     const [showToast, setShowToast] = useState(false);
 
@@ -116,7 +116,7 @@ export default async function ClientsPage() {
             </Link>
             <div className="container-fluid">
               <h2>Tabla de Clientes</h2>
-              <table className="table table-bordered">
+              <table className="table table-bordered share-tech-regular">
                 <thead>
                   <tr>
                     {/* <th>ID</th> */}
